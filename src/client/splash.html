@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Devvit Sokoban</title>
+    <link rel="stylesheet" href="splash/splash.css" />
+    <meta name="mobile-web-app-capable" content="yes">
+  </head>
+
+  <body class="app">
+    <div class="push-scene">
+      <div class="push-row">
+        <div class="push-track">
+          <!-- original sequence -->
+          <div class="push-pair">
+            <img class="char" src="assets/1.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/2.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/3.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/4.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/1.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <!-- duplicated sequence for seamless wrap -->
+          <div class="push-pair">
+            <img class="char" src="assets/1.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/2.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/3.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/4.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+
+          <div class="push-pair">
+            <img class="char" src="assets/1.png" />
+            <img class="box" src="assets/box_1.png" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="splash-text">
+      <h2 id="title">RPS</h2>
+      <p id="subtitle">Reddit Plays Sokoban</p>
+      <p id="status"></p>
+      <button class="start-button" id="start-button">Start</button>
+    </div>
+
+    <script type="module" src="splash/splash.ts" defer></script>
+  </body>
+</html>

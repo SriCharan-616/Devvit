@@ -1,0 +1,172 @@
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Press Start 2P", monospace;
+  color: #f5f5f5;
+  image-rendering: pixelated;
+}
+
+body {
+  background-color: #1b1b1b;
+}
+
+/* App container */
+.app {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  gap: 20px;
+  background: radial-gradient(#2a2a2a, #111);
+}
+
+/* Pixel logo / image */
+.snoo {
+  object-fit: contain;
+  width: 50%;
+  max-width: 220px;
+  margin: 0 auto;
+  filter: contrast(1.2) saturate(1.1);
+}
+
+/* Content */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+/* Title */
+.title {
+  font-size: 14px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffcc00;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Description text */
+.description {
+  font-size: 10px;
+  text-align: center;
+  color: #b8c2cc;
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+/* Pixel code badge */
+.code {
+  background-color: #000;
+  border: 2px solid #555;
+  padding: 4px 6px;
+  border-radius: 0;
+  font-size: 9px;
+  color: #00ff9c;
+}
+
+/* Start button */
+.start-button {
+  background-color: #ff6a00;
+  color: #000;
+  border: 3px solid #000;
+  padding: 10px 18px;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.start-button:hover {
+  background-color: #ffaa00;
+}
+
+.start-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* Footer */
+.footer {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  font-size: 8px;
+  color: #777;
+}
+
+/* Links */
+.docs-link {
+  cursor: pointer;
+  color: #00ff9c;
+}
+
+.docs-link:hover {
+  text-decoration: underline;
+}
+
+/* Divider */
+.divider {
+  color: #444;
+}
+.push-scene {
+  width: 100%;
+  overflow: hidden;
+}
+
+.push-row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.push-track {
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+  animation: conveyor 12s linear infinite;
+}
+
+.push-pair {
+  position: relative;
+  width: 120px;
+  height: 64px;
+  margin-right: 40px;
+  flex-shrink: 0;
+}
+
+.push-pair .char {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 64px;
+}
+
+.push-pair .box {
+  position: absolute;
+  bottom: 0;
+  left: 48px;
+  height: 48px;
+}
+
+@keyframes conveyor {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
