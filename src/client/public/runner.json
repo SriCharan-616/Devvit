@@ -2,8 +2,8 @@
 "runner.js",
 "runner.wasm",
 "audio-worklet.js",
-"game.unx" ], "manifestFilesMD5" : [ "48f44679bb3dbe15c4941681a10e56c0",
+"game.unx" ], "manifestFilesMD5" : [ "607377228acad784ef528cd3848f249c",
 "9ea38b2c465024d351bcd10d0021e2de",
 "e33507c4aefd19d28c5da8f149fcfbb2",
 "e8f1e8db8cf996f8715a6f2164c2e44e",
-"ed79d45cc4f700de412efb943a4b039b" ], "mainJS" : "runner.js", "unx": "game.unx", "index": "index.html", "runner": {"version": "2024.1400.3.948", "yyc": false}}
+"eb0bd38536bac7c852f180497cd3925d" ], "mainJS" : "runner.js", "unx": "game.unx", "index": "index.html", "runner": {"version": "2024.1400.3.948", "yyc": false}}

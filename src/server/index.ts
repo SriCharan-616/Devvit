@@ -20,10 +20,97 @@ app.use(express.text());
 
 const router = express.Router();
 
-router.get<
-  { postId: string },
-  InitResponse | { status: string; message: string }
->("/api/init", async (_req, res): Promise<void> => {
+type Command = "UP" | "DOWN" | "LEFT" | "RIGHT" | "PUSH" | "UNDO";
+
+
+
+type SerializedState = {
+  player: { x: number; y: number; };
+  boxes: { x: number; y: number }[];
+};
+
+type GameState = {
+  width: number;
+  height: number;
+  tiles: number[][];
+  player: { x: number; y: number;  };
+  boxes: { x: number; y: number }[];
+  goals: { x: number; y: number }[];
+  tick: number;
+
+  lastValidState?: SerializedState;
+};
+
+import { generateGameState } from "./generator/gameState";
+//initialise game api endpoint
+router.get("/api/init_game", async (_req, res) => {
+  const { postId } = context;
+
+  if (!postId) {
+    res.status(400).json({ error: "postId missing" });
+    return;
+  }
+
+  const stateKey = `game:${postId}:state`;
+  const tickStartKey = `game:${postId}:tickStart`;
+  const tickKey = `game:${postId}:tick`;
+
+  try {
+    const [stateRaw, tickStartRaw, tickRaw] = await Promise.all([
+      redis.get(stateKey),
+      redis.get(tickStartKey),
+      redis.get(tickKey),
+    ]);
+
+    // FIRST INITIALIZATION
+    if (!stateRaw || !tickStartRaw || !tickRaw) {
+      const state = generateGameState(10, 10, 10);
+
+      // assign lastValidState as a snapshot for undo
+      state.lastValidState = {
+        player: { ...state.player },
+        boxes: state.boxes.map(b => ({ ...b })),
+      };
+
+      const tickStartTime = Date.now();
+      const tick = 0;
+
+      await Promise.all([
+        redis.set(stateKey, JSON.stringify(state)),
+        redis.set(tickStartKey, tickStartTime.toString()),
+        redis.set(tickKey, tick.toString()),
+      ]);
+
+      console.log("DEBUG init state:", JSON.stringify(state));
+
+      res.json({
+        state,
+        tickStartTime,
+        tick,
+      });
+      return;
+    }
+
+    // ALREADY INITIALIZED
+    const parsedState: GameState = JSON.parse(stateRaw);
+    console.log("DEBUG existing state:", JSON.stringify(parsedState));
+
+    res.json({
+      state: parsedState,
+      tickStartTime: Number(tickStartRaw),
+      tick: Number(tickRaw),
+    });
+
+  } catch (err) {
+    console.error("Init failed:", err);
+    res.status(500).json({ error: "Init failed" });
+  }
+});
+
+
+// default test api endpoint
+router.get("/api/init", async (_req, res) => {
+  
   const { postId } = context;
 
   if (!postId) {
@@ -37,7 +124,6 @@ router.get<
 
   try {
     const username = await reddit.getCurrentUsername();
-
     res.json({
       type: "init",
       postId: postId,
@@ -53,6 +139,17 @@ router.get<
   }
 });
 
+
+
+
+app.use(router);
+
+const server = createServer(app);
+server.on("error", (err) => console.error(`server error; ${err.stack}`));
+
+
+server.listen(getServerPort());
+
 // Add your game-specific API endpoints here
 // Examples:
 // router.post("/api/save-score", async (req, res) => { ... });
@@ -63,7 +160,7 @@ router.get<
 // # DEMO SAMPLE: State + Score + Leaderboard using Redis
 // ##########################################################################
 
-type StoredState = {
+/*type StoredState = {
   username: string;
   level?: number;
   bestScore?: number;              // <- optional; we mirror leaderboard here
@@ -275,8 +372,7 @@ router.post("/internal/menu/post-create", async (_req, res): Promise<void> => {
   }
 });
 
-app.use(router);
+*/
 
-const server = createServer(app);
-server.on("error", (err) => console.error(`server error; ${err.stack}`));
-server.listen(getServerPort());
+
+

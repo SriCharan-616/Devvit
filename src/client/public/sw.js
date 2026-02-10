@@ -1,4 +1,4 @@
-const GAME_NAME = "main1";
+const GAME_NAME = "main6_diff_display_phone_desk";
 const GAME_VERSION = "0.0.0.0";
 
 const CACHE_NAME = JSON.stringify({"name": GAME_NAME, "version": GAME_VERSION});

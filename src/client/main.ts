@@ -92,8 +92,8 @@ class GameLoader {
         window.Module.setStatus.last.text = text;
         
         if (m) {
-          this.progressElement.value = parseInt(m[2]) * 100;
-          this.progressElement.max = parseInt(m[3]) * 100;
+          this.progressElement.value = parseInt(m[2]!) * 100;
+          this.progressElement.max = parseInt(m[3]!) * 100;
           this.progressElement.hidden = false;
           this.spinnerElement.hidden = false;
         } else {
@@ -382,7 +382,6 @@ class GameLoader {
     }
   }
 }
-
 // Initialize the game when the DOM is loaded
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => new GameLoader());
